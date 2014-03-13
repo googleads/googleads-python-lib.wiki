@@ -18,7 +18,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. Choose either **Installed application** or **Web application** depending on 
    the style of your application
     * If you wish to use our sample code 
-      [generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/adspygoogle/scripts/adspygoogle/common/generate_refresh_token.py) 
+      `generate_refresh_token.py` ([AdWords](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py), [DFP](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py), [DFA](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfa/authentication/generate_refresh_token.py))
       to generate a refresh token, then you have to choose **Installed 
       application**.
     * If you choose **Web application**, you will also need to write your own 
@@ -32,17 +32,17 @@ The client ID and client secret values are the parameters you will need in the n
 
 ### Setting up the client library
 
-All required settings can be configured via the relevant configuration file, for example [AdWords](https://github.com/googleads/googleads-python-lib/blob/master/adspygoogle/scripts/adspygoogle/adwords/config.py).
+All required settings can be configured via the [YAML configuration file](https://github.com/googleads/googleads-python-lib/blob/master/googleads.yaml).
 
 See the [OAuth 2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
 
 
 ### Running the OAuth 2.0 example
 
-Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth 2.0 authentication. For Python see the [generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/adspygoogle/scripts/adspygoogle/common/generate_refresh_token.py). The example requires ‘Installed App’ application type client identification.
+Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth 2.0 authentication. For Python see the `generate_refresh_token.py` ([AdWords](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py), [DFP](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py), [DFA](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfa/authentication/generate_refresh_token.py)). The example requires ‘Installed App’ application type client identification.
 
 Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your account credentials.
 
 <img src="https://lh3.googleusercontent.com/-JT98Oob54ro/UGBKTDeCjkI/AAAAAAAAAHM/oU7D0D1nJc0/s716/blog1.png" />
 
-Once you type (or copy) the verification string back to the example, you should see the query result. With this result, you should be able to [update your config pickle](https://github.com/googleads/googleads-python-lib/blob/master/adspygoogle/scripts/adspygoogle/adwords/config.py) with the correct `refresh_token`.
+Once you type (or copy) the verification string back to the example, you should see the query result. With this result, you should be able to [update your YAML configuration file](https://github.com/googleads/googleads-python-lib/blob/master/googleads.yaml) with the correct `refresh_token`.
