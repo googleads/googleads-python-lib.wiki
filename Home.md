@@ -1,6 +1,6 @@
 Welcome to the googleads-python-lib wiki!
 
-Want to know [how to migrate from adspygoogle to googleads](/wiki/Migrating-from-adspygoogle-to-googleads)?
+Want to know [how to migrate from adspygoogle to googleads](wiki/Migrating-from-adspygoogle-to-googleads)?
 
 Need help with [OAuth2](wiki/Using-OAuth-2.0)?
 
