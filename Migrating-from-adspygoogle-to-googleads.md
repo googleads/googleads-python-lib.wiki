@@ -13,7 +13,7 @@ page = campaign_service.get(selector)
 ```
 
 ###Use the exact method names defined in the API
-Our Ads APIs, as SOAP APIs, define their own method names. `adspygoogle` allowed you to call these methods using either UpperCamelCase or lowerCamelCase. `googleads` will only accept the method name actually defined by our web services. These methods are currently exclusively lowerCamelCase, but if you’re even in doubt, check the documentation.
+Our Ads APIs, as SOAP APIs, define their own method names. `adspygoogle` allowed you to call these methods using either UpperCamelCase or lowerCamelCase. `googleads` will only accept the method name actually defined by our web services. These methods are currently exclusively lowerCamelCase, but if you’re ever in doubt, check the documentation.
 
 `adspygoogle`:
 ```python
