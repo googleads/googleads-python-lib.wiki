@@ -72,6 +72,29 @@ adwords_client.client_customer_id = new_client_customer_id
 dfp_client = dfp.DfpClient(oauth2_client, application_name, network_code)
 ```
 
+### Differences in Downloading Reports
+There are a few differences between the ReportDownloaders in `adspygoogle` and `googleads`. The DownloadReport functions have been simplified to use only one argument to specify where the report is downloaded—the output argument. The contents of the downloaded report will be written to any file-like object you provide or will write to sys.stdout by default. Additionally, report definition ids are no longer accepted. You should only provide report definitions via the report_definition argument.
+
+`adspygoogle`:
+```python
+  report_downloader = client.GetReportDownloader()
+
+  report = {
+      # Report Definition
+  }
+
+  report_downloader.DownloadReport(report, fileobj=sys.stdout)
+```
+`googleads`:
+```python
+  report_downloader = client.GetReportDownloader()
+
+  report = {
+      # Report Definition
+  }
+
+  report_downloader.DownloadReport(report, output=sys.stdout)
+```
 ###(AdWords only) Create service clients using the new syntax
 The AdWords portion of `adspygoogle` has a separate method for instantiating a client for each SOAP service. The `googleads` library has a generic `GetService` method that can fetch any service. This will already be familiar to DFP `adspygoogle` users.
 
