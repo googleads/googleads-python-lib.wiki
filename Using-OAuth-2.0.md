@@ -7,26 +7,21 @@ You can read more about the general aspects of OAuth 2.0 and its benefits in one
 In order to use the OAuth 2.0 authorization with Google services, you need to create an application identifier and secret (also known as client ID and client secret). 
 
 Visit the [Google Cloud Console](https://cloud.google.com/console) and:
+#### Create a project if you don't have one yet
+1. Click the drop-down menu in the upper right corner of the page and select "Create a project" to create a new project.
+1. Enter the project name and agree to the terms of service.
+1. Click **Create** to finish creating the project, it will automatically open.
 
-1. Click **CREATE PROJECT** to create a new project.
-1. Enter the Project Name and select your Billing Account, then click **Create**.
-1. The newly created project should automatically open. Click **APIs & auth** to 
-   expand the menu, and then click **Credentials**.
-1. Click **Create new Client ID** to create a new client identifier and client 
-   secret.
-1. Choose either **Installed application** or **Web application** depending on 
-   the style of your application
-    * If you wish to use our sample code 
-      `generate_refresh_token.py` ([AdWords](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py), [DFP](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py), [DFA](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfa/authentication/generate_refresh_token.py))
-      to generate a refresh token, then you have to choose **Installed 
-      application**.
-    * If you choose **Web application**, you will also need to write your own 
-      web application that can complete the OAuth 2.0 flow.
-1. If you haven't yet configured the OAuth2 consent screen, click **Configure consent screen** to do so now. Otherwise, you can complete the registration by clicking **Create Client ID**. The Client ID and Client secret will be created and displayed.
+#### Create your credentials
+1. Click **Enable and manage APIs**.
+1. Click the **Credentials** option under the **API Manager** menu on the left.
+1. Click the **Add Credentials** drop-down menu centered on the next page and click **OAuth 2.0 client ID**.
+1. You will see a warning message stating that you need to configure a consent screen, do this by clicking on the **Configure consent screen** button on this page.
+1. Fill out the form and click **Save**.
+1. You will return to the Credentials page. Set the **Application type** to **Other** and click **Create**.
+1. Set a name for it and click **Create**. You will be presented with your new **Client Id** and **Client Secret**. You will need this for the next step.
 
 <img src="https://developers.google.com/adwords/api/images/oauth2-client-id-secret.png" />
-
-The client ID and client secret values are the parameters you will need in the next step.
 
 ### Setting up the client library
 
@@ -37,9 +32,9 @@ See the [OAuth 2.0](https://developers.google.com/accounts/docs/OAuth2InstalledA
 
 ### Running the OAuth 2.0 example
 
-Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth 2.0 authentication using the installed application flow. For Python see the `generate_refresh_token.py` ([AdWords](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py), [DFP](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py), [DFA](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfa/authentication/generate_refresh_token.py)). The example requires ‘Installed App’ application type client identification.
+Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth 2.0 authentication using the installed application flow. For Python see the `generate_refresh_token.py` ([AdWords](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py), [DFP](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py)). The example requires ‘Other’ (formerly known as Installed Application) application type client identification.
 
-Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your account credentials.
+Provided that the sample is given the correct **Client Id** and **Client Secret**, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your account credentials.
 
 <img src="https://lh3.googleusercontent.com/-JT98Oob54ro/UGBKTDeCjkI/AAAAAAAAAHM/oU7D0D1nJc0/s716/blog1.png" />
 
