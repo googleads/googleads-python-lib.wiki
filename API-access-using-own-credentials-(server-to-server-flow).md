@@ -1,19 +1,38 @@
-This guide will walk you through how to setup OAuth2 for API access using your own credentials using [server to server flow](https://developers.google.com/identity/protocols/OAuth2#serviceaccount). These steps only need to be done once, unless you revoke or delete your OAuth2 credentials.
+This guide will walk you through how to setup OAuth2 for API access using your
+own credentials using [server to server flow](https://developers.google.com/identity/protocols/OAuth2#serviceaccount).
 
 ### Step 1 - Creating OAuth2 credentials
 
-Follow the steps for the product you're using to generate a **service account ID and a *.p12 file**, then come back to this page.
-
-> If you're an AdWords user, please note that this flow requires a [Google Apps Domain](https://apps.google.com).
+Follow the steps for the product you're using to generate a
+**service account ID and a *.p12 file**, then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/service-accounts#steps)
 * [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication)
 
+> If you're an AdWords user, please note that this flow requires a
+  [Google Apps Domain](https://apps.google.com).
+
 ### Step 2 - Setting up the client library
 
-Under the **authentication** section of your **adwords_api.yml** or **dfp_api.yml** file, insert your service account ID and path to your *.p12 file.
+1. You can now initialize either an `AdWordsClient` or `DfpClient` using the
+   **service account email and *.p12 file** you received in the last step. To
+   do so, you should provide an initialized `GoogleServiceAccountClient` to the
+   AdWords/DFP client via the `oauth2_client` argument during initialization.
 
-```
-:oauth2_issuer: = INSERT_OAUTH2_SERVICE_ACCOUNT_ID_HERE
-:oauth2_keyfile: INSERT_OAUTH2_PATH_TO_P12_HERE
-```
+   For example, if you need to set up a DfpClient, it may look something
+   like the following:
+
+   ```
+   from googleads import dfp
+   from googleads import oauth2
+
+
+   # Initialize the GoogleRefreshTokenClient using the credentials you received
+   # in the earlier steps.
+   oauth2_client = oauth2.GoogleServiceAccountClient(
+       oauth2.GetAPIScope('dfp'), service_account_email, key_file_path)
+
+   # Initialize the DFP client.
+   dfp_client = dfp.DfpClient(
+       oauth2_client, application_name)
+   ```
