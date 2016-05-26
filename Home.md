@@ -1,6 +1,9 @@
 Welcome to the googleads-python-lib wiki!
 
-Need help with [OAuth2](wiki/Using-OAuth-2.0)?
+Need help with OAuth2?
+* [API access on behalf of your clients (web flow)](wiki/API-access-on-behalf-of-your-clients-(web-flow))
+* [API access using own credentials (installed application flow)](wiki/API-access-using-own-credentials-(installed-application-flow))
+* [API access using own credentials (server to server flow)](wiki/API-access-using-own-credentials-(server-to-server-flow))
 
 Interested in [becoming a contributor](wiki/Becoming-A-Contributor)?
 
