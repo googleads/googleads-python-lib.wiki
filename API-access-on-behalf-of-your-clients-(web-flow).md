@@ -7,8 +7,8 @@ of your clients using [web flow](https://developers.google.com/identity/protocol
 
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#web)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#web)
+* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
+* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
 
 ### Step 2 - Setting up the client library
 
