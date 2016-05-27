@@ -6,8 +6,8 @@ own credentials using [server to server flow](https://developers.google.com/iden
 Follow the steps for the product you're using to generate a
 **service account ID and a *.p12 file**, then come back to this page.
 
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/service-accounts#steps)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication)
+* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#setting_up_service_account_access)
+* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#service)
 
 > If you're an AdWords user, please note that this flow requires a
   [Google Apps Domain](https://apps.google.com).
