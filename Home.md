@@ -15,4 +15,4 @@ Looking for [downloads](/googleads/googleads-python-lib/releases)?
 Working on AdWords? These guides may be helpful:
 
 * [ReportDownloader](wiki/AdWords-Reporting-Utilities)
-* [BatchJobHelper](wiki/AdWords-Batch-Job-Utilities)
+* [BatchJobHelper](wiki/AdWords-Batchjob-utilities)
