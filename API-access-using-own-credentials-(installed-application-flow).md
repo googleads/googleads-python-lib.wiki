@@ -8,6 +8,7 @@ change the allowed scopes for your OAuth2 credentials.
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#installed)
+* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
 
 ### Step 2 - Setting up the client library
 
@@ -15,6 +16,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    your product.
 
    * [AdWords generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py)
+   * [DFP generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py)
 
 1. Run this example via the command line.
 
@@ -54,9 +56,9 @@ Follow the steps for the product you're using to generate a **client ID and secr
     ****
    ```
 
-1. Depending on whether you intend to use the credentials for AdWords,
+1. Depending on whether you intend to use the credentials for AdWords or DFP,
    insert your client ID, client secret, and refresh token in either the
-   **adwords** section of your **googleads.yaml** file.
+   **adwords** or **dfp** section of your **googleads.yaml** file.
 
    For example, if you were configuring AdWords, it would look something like
    this:
@@ -70,7 +72,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
      # ... omitted ...
    ```
 
-1. You can now initialize either an `AdWordsClient` using the
+1. You can now initialize either an `AdWordsClient` or `DfpClient` using the
    credentials stored in **googleads.yaml**. To do so, all you need to do is
    initialize either with their `LoadFromStorage` class method.
 
