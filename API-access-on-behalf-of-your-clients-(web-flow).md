@@ -30,7 +30,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    flow = client.OAuth2WebServerFlow(
        client_id=client_id,
        client_secret=client_secret,
-       scope=oauth2.GetApiScope('adwords'),
+       scope=oauth2.GetAPIScope('adwords'),
        user_agent='Test',
        redirect_uri=redirect_uri)
    ```
