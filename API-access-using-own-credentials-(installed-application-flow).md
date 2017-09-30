@@ -13,7 +13,9 @@ Follow the steps for the product you're using to generate a **client ID and secr
 ### Step 2 - Setting up the client library
 
 1. In a terminal, navigate to the **generate_refresh_token.py** example for
-   your product.
+   your product. The samples linked below are for Python 2.7.9+. You can find
+   equivalent samples for Python 3.4.3+ on the
+   [Releases](https://github.com/googleads/googleads-python-lib/releases) page.
 
    * [AdWords generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py)
    * [DFP generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py)
