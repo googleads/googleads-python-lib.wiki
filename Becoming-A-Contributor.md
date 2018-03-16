@@ -1,6 +1,6 @@
-#How to become a contributor and submit patches
+# How to become a contributor and submit patches
 
-##Contributor License Agreements
+## Contributor License Agreements
 
 We'd love to accept your code patches! However, before we can take them, we have to clear a couple of legal hurdles.  
 
