@@ -5,45 +5,47 @@ of your clients using [web flow](https://developers.google.com/identity/protocol
 
 ### Step 1 - Creating OAuth2 credentials
 
-Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
+Follow the steps for the product you're using to generate a **client ID and secret**, download the JSON client secrets file, and then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
 * [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
 
 ### Step 2 - Setting up the client library
-
-1. Setup the OAuth2 web flow.
+1. Setup the OAuth 2.0 web flow.
 
    Using the client ID and secret you generated earlier, you can now initialize
-   the `OAuth2WebServerFlow` instance that you can use to step through the web
+   the `Flow` instance that you can use to step through the web
    flow. If you were setting this up for use with AdWords, it would look like
    the following:
-
    ```
-   from googleads import oauth2
-   from oauth2client import client
+   import google.oauth2.credentials
+   import google_auth_oauthlib.flow
+   
 
-  
-   # Initialize the flow using the client ID and secret produced earlier.
+   # Initialize the flow using the client ID and secret downloaded earlier.
    # Note: You can use the GetAPIScope helper function to retrieve the
    # appropriate scope for AdWords or DFP.
-   flow = client.OAuth2WebServerFlow(
-       client_id=client_id,
-       client_secret=client_secret,
-       scope=oauth2.GetAPIScope('adwords'),
-       user_agent='Test',
-       redirect_uri=redirect_uri)
+   flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
+       'client_secret.json',
+       scope=[oauth2.GetAPIScope('adwords')])
+   # Indicate where the API server will redirect the user after the user completes
+   # the authorization flow. The redirect URI is required.
+   flow.redirect_uri = 'https://www.example.com/oauth2callback'
    ```
-
-   Alternatively, see the [OAuth2 Web App Guide](https://developers.google.com/identity/protocols/OAuth2WebServer#preparing-to-start-the-oauth-20-flow)
-   for details on initializing the flow from a **client_secrets.json** file.
 
 1. Retrieve the url for Google's OAuth2 server and redirect the user there.
 
    You can retrieve the url with the following line of code:
 
    ```
-   auth_uri = flow.step1_get_authorize_url()
+   # Generate URL for request to Google's OAuth 2.0 server.
+   # Use kwargs to set optional request parameters.
+   authorization_url, state = flow.authorization_url(
+   # Enable offline access so that you can refresh an access token without
+   # re-prompting the user for permission. Recommended for web server apps.
+   access_type='offline',
+   # Enable incremental authorization. Recommended as a best practice.
+   include_granted_scopes='true')
    ```
 
    On redirecting the client there, it will display a prompt requesting that
@@ -58,10 +60,11 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
    If the client opted to allow you to access their account, you will receive an
    authorization code in the response as a query string. This can be used to
-   retrieve an access and refresh token with the following line of code:
+   retrieve an access and refresh token with the following lines of code:
 
    ```
-   credentials = flow.step2_exchange(auth_code)
+   flow.fetch_token(code=auth_code)
+   credentials = flow.credentials
    ```
 
 1. Store the user's credentials in your database so you can retrieve it the
@@ -87,5 +90,5 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
    # Initialize the AdWords client.
    adwords_client = adwords.AdWordsClient(
-       developer_token, oauth2_client, user_agent, client_customer_id)
+       developer_token, oauth2_client, user_agent, client_customer_id=client_customer_id)
    ```
