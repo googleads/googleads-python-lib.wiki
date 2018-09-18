@@ -8,7 +8,7 @@ change the allowed scopes for your OAuth2 credentials.
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#installed)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
+* [Ad Manager](https://developers.google.com/ad-manager/api/authentication#webapp)
 
 ### Step 2 - Setting up the client library
  
@@ -18,7 +18,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    [Releases](https://github.com/googleads/googleads-python-lib/releases) page.
  
    * [AdWords generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/adwords/authentication/generate_refresh_token.py)
-   * [DFP generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/dfp/authentication/generate_refresh_token.py)
+   * [Ad Manager generate_refresh_token.py](https://github.com/googleads/googleads-python-lib/blob/master/examples/ad_manager/authentication/generate_refresh_token.py)
  
 1. Run this example via the command line.
  
@@ -34,7 +34,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
 1. The example will prompt you to visit a URL where you will need to allow the
    OAuth2 credentials to access the API on your behalf. Navigate to
    the URL in a private browser session or an incognito window. Log in with the
-   same Google account you use to access AdWords, and then click
+   same Google account you use to access Google Ads or Ad Manager, and then click
    **Allow** on the OAuth2 consent screen.
  
    ![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
@@ -54,7 +54,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    Refresh token: ****
    ```
  
-1. Depending on whether you intend to use the credentials for AdWords or DFP,
+1. Depending on whether you intend to use the credentials for AdWords or Ad Manager,
    insert your client ID, client secret, and refresh token in either the
    **adwords** or **dfp** section of your **googleads.yaml** file.
  
@@ -70,7 +70,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
      # ... omitted ...
    ```
  
-1. You can now initialize either an `AdWordsClient` or `DfpClient` using the
+1. You can now initialize either an `AdWordsClient` or `AdManagerClient` using the
    credentials stored in **googleads.yaml**. To do so, all you need to do is
    initialize either with their `LoadFromStorage` class method.
  
