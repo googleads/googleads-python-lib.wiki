@@ -8,7 +8,7 @@ of your clients using [web flow](https://developers.google.com/identity/protocol
 Follow the steps for the product you're using to generate a **client ID and secret**, download the JSON client secrets file, and then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
+* [Ad Manager](https://developers.google.com/ad-manager/api/authentication#webapp)
 
 ### Step 2 - Setting up the client library
 1. Setup the OAuth 2.0 web flow.
@@ -24,7 +24,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
    # Initialize the flow using the client ID and secret downloaded earlier.
    # Note: You can use the GetAPIScope helper function to retrieve the
-   # appropriate scope for AdWords or DFP.
+   # appropriate scope for AdWords or Ad Manager.
    flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
        'client_secret.json',
        scope=[oauth2.GetAPIScope('adwords')])
@@ -49,7 +49,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    ```
 
    On redirecting the client there, it will display a prompt requesting that
-   they allow you to access their AdWords or DFP account on their behalf.
+   they allow you to access their Google Ads or Ad Manager account on their behalf.
 
    ![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
 
@@ -70,9 +70,9 @@ Follow the steps for the product you're using to generate a **client ID and secr
 1. Store the user's credentials in your database so you can retrieve it the
    next time they login to your system.
 
-1. You can now initialize either an `AdWordsClient` or `DfpClient` using the
+1. You can now initialize either an `AdWordsClient` or `AdManagerClient` using the
    client's stored credentials. To do so, you should provide an initialized
-   `GoogleRefreshTokenClient` to the AdWords/DFP client via the `oauth2_client`
+   `GoogleRefreshTokenClient` to the AdWords/Ad Manager client via the `oauth2_client`
    argument during initialization.
 
    For example, if you need to set up an AdWordsClient, it may look something
