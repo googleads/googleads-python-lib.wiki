@@ -1,6 +1,6 @@
 # Overview
 
-The client library includes a ReportDownloader utility for AdWords. This page
+The client library includes a ReportDownloader utility for the AdWords API. This page
 describes the options it offers for processing report results.
 
 For examples of how to construct and issue report requests, see the following
