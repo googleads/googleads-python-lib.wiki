@@ -7,7 +7,6 @@ of your clients using [web flow](https://developers.google.com/identity/protocol
 
 Follow the steps for the product you're using to generate a **client ID and secret**, download the JSON client secrets file, and then come back to this page.
 
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
 * [Ad Manager](https://developers.google.com/ad-manager/api/authentication#webapp)
 
 ### Step 2 - Setting up the client library
@@ -70,16 +69,15 @@ Follow the steps for the product you're using to generate a **client ID and secr
 1. Store the user's credentials in your database so you can retrieve it the
    next time they login to your system.
 
-1. You can now initialize either an `AdWordsClient` or `AdManagerClient` using the
-   client's stored credentials. To do so, you should provide an initialized
-   `GoogleRefreshTokenClient` to the AdWords/Ad Manager client via the `oauth2_client`
-   argument during initialization.
+1. You can now initialize an `AdManagerClient` using the client's stored credentials.
+   To do so, you should provide an initialized `GoogleRefreshTokenClient` to the
+   Ad Manager client via the `oauth2_client` argument during initialization.
 
    For example, if you need to set up an AdWordsClient, it may look something
    like the following:
 
    ```
-   from googleads import adwords
+   from googleads import ad_manager
    from googleads import oauth2
 
 
@@ -88,7 +86,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
    oauth2_client = oauth2.GoogleRefreshTokenClient(
        client_id, client_secret, refresh_token)
 
-   # Initialize the AdWords client.
-   adwords_client = adwords.AdWordsClient(
-       developer_token, oauth2_client, user_agent, client_customer_id=client_customer_id)
+   # Initialize the Ad Manager client.
+   ad_manager_client = ad_manager.AdManagerClient(
+       oauth2_client, application_name)
    ```
