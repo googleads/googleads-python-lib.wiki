@@ -23,10 +23,10 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
    # Initialize the flow using the client ID and secret downloaded earlier.
    # Note: You can use the GetAPIScope helper function to retrieve the
-   # appropriate scope for AdWords or Ad Manager.
+   # appropriate scope for Ad Manager.
    flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
        'client_secret.json',
-       scope=[oauth2.GetAPIScope('adwords')])
+       scope=[oauth2.GetAPIScope('dfp')])
    # Indicate where the API server will redirect the user after the user completes
    # the authorization flow. The redirect URI is required.
    flow.redirect_uri = 'https://www.example.com/oauth2callback'
@@ -71,10 +71,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
 1. You can now initialize an `AdManagerClient` using the client's stored credentials.
    To do so, you should provide an initialized `GoogleRefreshTokenClient` to the
-   Ad Manager client via the `oauth2_client` argument during initialization.
-
-   For example, if you need to set up an AdWordsClient, it may look something
-   like the following:
+   Ad Manager client via the `oauth2_client` argument during initialization:
 
    ```
    from googleads import ad_manager
