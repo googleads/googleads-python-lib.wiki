@@ -44,7 +44,9 @@ Follow the steps for the product you're using to generate a **client ID and secr
    # re-prompting the user for permission. Recommended for web server apps.
    access_type='offline',
    # Enable incremental authorization. Recommended as a best practice.
-   include_granted_scopes='true')
+   include_granted_scopes='true',
+   # Optional, set prompt to 'consent' will prompt the user for consent
+   prompt='consent')
    ```
 
    On redirecting the client there, it will display a prompt requesting that
